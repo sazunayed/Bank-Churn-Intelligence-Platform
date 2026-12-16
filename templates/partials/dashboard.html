@@ -1,0 +1,59 @@
+<div class="page-header">
+  <h1 class="page-title">Executive Dashboard</h1>
+  <p class="page-desc">Customer retention intelligence & churn risk overview</p>
+</div>
+
+<!-- KPI Cards -->
+<div class="kpi-grid" id="kpi-grid">
+  <div class="kpi-card skeleton"></div>
+  <div class="kpi-card skeleton"></div>
+  <div class="kpi-card skeleton"></div>
+  <div class="kpi-card skeleton"></div>
+</div>
+
+<!-- Charts Row 1 -->
+<div class="charts-grid two-col">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Churn Rate by Segment</h3>
+    </div>
+    <div class="chart-container" id="chart-segment"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Risk Level Distribution</h3>
+    </div>
+    <div class="chart-container" id="chart-risk-dist"></div>
+  </div>
+</div>
+
+<!-- Charts Row 2 -->
+<div class="charts-grid two-col">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Churn Rate by Tenure</h3>
+    </div>
+    <div class="chart-container" id="chart-tenure"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Revenue at Risk by Location</h3>
+    </div>
+    <div class="chart-container" id="chart-location"></div>
+  </div>
+</div>
+
+<!-- Full-width chart -->
+<div class="card" style="margin-top:20px">
+  <div class="card-header">
+    <h3 class="card-title">Complaint Impact on Churn Rate</h3>
+  </div>
+  <div class="chart-container" id="chart-complaints"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  loadKPIs();
+  loadDashboardCharts();
+});
+</script>

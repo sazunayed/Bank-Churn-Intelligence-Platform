@@ -1,0 +1,39 @@
+<div class="page-header">
+  <h1 class="page-title">Segment & Cohort Analysis</h1>
+  <p class="page-desc">Deep-dive into customer behaviour patterns and churn drivers</p>
+</div>
+
+<div class="charts-grid two-col">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Digital Engagement vs Churn</h3>
+    </div>
+    <div class="chart-container" id="chart-digital"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Multi-Product Retention</h3>
+    </div>
+    <div class="chart-container" id="chart-products"></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <div class="card-header">
+    <h3 class="card-title">Churn Heatmap — Age Group × Segment</h3>
+  </div>
+  <div class="chart-container tall" id="chart-heatmap"></div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <div class="card-header">
+    <h3 class="card-title">Credit Score Distribution — Churned vs Retained</h3>
+  </div>
+  <div class="chart-container" id="chart-credit"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  loadSegmentCharts();
+});
+</script>

@@ -1,0 +1,200 @@
+<div class="page-header">
+  <h1 class="page-title">Real-Time Churn Predictor</h1>
+  <p class="page-desc">Enter customer details to predict churn probability using the XGBoost model</p>
+</div>
+
+<div class="predict-layout">
+  <!-- Input Form -->
+  <div class="predict-form card">
+    <div class="form-section">
+      <div class="form-section-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Demographics
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="p-gender"><option>Male</option><option>Female</option></select>
+        </div>
+        <div class="form-group">
+          <label>Age: <span id="age-val">35</span></label>
+          <input type="range" id="p-age" min="18" max="70" value="35" oninput="document.getElementById('age-val').textContent=this.value">
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <select id="p-location">
+            <option>Dhaka</option><option>Chittagong</option><option>Sylhet</option>
+            <option>Rajshahi</option><option>Khulna</option><option>Barishal</option><option>Mymensingh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Occupation</label>
+          <select id="p-occupation">
+            <option>Business</option><option>Service</option><option>Professional</option>
+            <option>Student</option><option>Homemaker</option><option>Retired</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Account Details
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Segment</label>
+          <select id="p-segment"><option>Retail</option><option>SME</option><option>Corporate</option><option>Priority</option></select>
+        </div>
+        <div class="form-group">
+          <label>Tenure (months): <span id="tenure-val">24</span></label>
+          <input type="range" id="p-tenure" min="1" max="120" value="24" oninput="document.getElementById('tenure-val').textContent=this.value">
+        </div>
+        <div class="form-group">
+          <label>Account Balance (BDT)</label>
+          <input type="number" id="p-balance" value="50000" min="0" max="5000000" step="5000" class="num-input">
+        </div>
+        <div class="form-group">
+          <label>Estimated Salary (BDT)</label>
+          <input type="number" id="p-salary" value="40000" min="10000" max="500000" step="5000" class="num-input">
+        </div>
+        <div class="form-group">
+          <label>Products: <span id="prod-val">2</span></label>
+          <input type="range" id="p-products" min="1" max="4" value="2" oninput="document.getElementById('prod-val').textContent=this.value">
+        </div>
+        <div class="form-group">
+          <label>Credit Score: <span id="credit-val">650</span></label>
+          <input type="range" id="p-credit" min="300" max="850" value="650" oninput="document.getElementById('credit-val').textContent=this.value">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Behaviour
+      </div>
+      <div class="form-grid">
+        <div class="form-group toggle-group">
+          <label>Has Credit Card</label>
+          <label class="toggle"><input type="checkbox" id="p-cc" checked><span class="slider"></span></label>
+        </div>
+        <div class="form-group toggle-group">
+          <label>Active Member</label>
+          <label class="toggle"><input type="checkbox" id="p-active" checked><span class="slider"></span></label>
+        </div>
+        <div class="form-group">
+          <label>Complaints: <span id="comp-val">0</span></label>
+          <input type="range" id="p-complaints" min="0" max="5" value="0" oninput="document.getElementById('comp-val').textContent=this.value">
+        </div>
+        <div class="form-group">
+          <label>Loan Amount (BDT)</label>
+          <input type="number" id="p-loan" value="0" min="0" max="2000000" step="10000" class="num-input">
+        </div>
+        <div class="form-group">
+          <label>Monthly Fee (BDT): <span id="fee-val">300</span></label>
+          <input type="range" id="p-fee" min="200" max="1000" step="100" value="300" oninput="document.getElementById('fee-val').textContent=this.value">
+        </div>
+        <div class="form-group">
+          <label>NPS Score: <span id="nps-val">6</span></label>
+          <input type="range" id="p-nps" min="1" max="10" value="6" oninput="document.getElementById('nps-val').textContent=this.value">
+        </div>
+        <div class="form-group">
+          <label>Digital Logins/Month: <span id="digital-val">10</span></label>
+          <input type="range" id="p-digital" min="0" max="60" value="10" oninput="document.getElementById('digital-val').textContent=this.value">
+        </div>
+        <div class="form-group">
+          <label>Branch Visits/Year: <span id="branch-val">3</span></label>
+          <input type="range" id="p-branch" min="0" max="24" value="3" oninput="document.getElementById('branch-val').textContent=this.value">
+        </div>
+        <div class="form-group">
+          <label>Last Txn (days ago): <span id="txn-val">30</span></label>
+          <input type="range" id="p-txn" min="1" max="365" value="30" oninput="document.getElementById('txn-val').textContent=this.value">
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-predict" onclick="runPrediction()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Predict Churn Risk
+    </button>
+  </div>
+
+  <!-- Result Panel -->
+  <div class="predict-result" id="predict-result" style="display:none">
+    <div class="card result-card">
+      <div class="result-header">
+        <div class="result-risk-badge" id="result-badge">—</div>
+        <div class="result-prob" id="result-prob">—%</div>
+        <div class="result-label">Churn Probability</div>
+      </div>
+      <div class="chart-container" id="chart-gauge"></div>
+      <div class="result-recs">
+        <div class="recs-title">Retention Recommendations</div>
+        <div id="recs-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function runPrediction() {
+  const btn = document.querySelector('.btn-predict');
+  const btnOrigHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Predict Churn Risk';
+
+  btn.textContent = 'Analysing…';
+  btn.disabled = true;
+
+  const payload = {
+    gender:           document.getElementById('p-gender').value,
+    age:              parseInt(document.getElementById('p-age').value),
+    location:         document.getElementById('p-location').value,
+    occupation:       document.getElementById('p-occupation').value,
+    segment:          document.getElementById('p-segment').value,
+    tenure_months:    parseInt(document.getElementById('p-tenure').value),
+    account_balance:  parseFloat(document.getElementById('p-balance').value),
+    estimated_salary: parseFloat(document.getElementById('p-salary').value),
+    num_products:     parseInt(document.getElementById('p-products').value),
+    credit_score:     parseInt(document.getElementById('p-credit').value),
+    has_credit_card:  document.getElementById('p-cc').checked,
+    is_active:        document.getElementById('p-active').checked,
+    num_complaints:   parseInt(document.getElementById('p-complaints').value),
+    loan_amount:      parseFloat(document.getElementById('p-loan').value),
+    monthly_fee:      parseFloat(document.getElementById('p-fee').value),
+    nps_score:        parseInt(document.getElementById('p-nps').value),
+    digital_logins:   parseInt(document.getElementById('p-digital').value),
+    branch_visits:    parseInt(document.getElementById('p-branch').value),
+    last_txn_days:    parseInt(document.getElementById('p-txn').value),
+  };
+
+  fetch('/api/predict', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) })
+    .then(r => {
+      if (!r.ok) return r.json().then(e => { throw new Error(e.error || `Server error ${r.status}`); });
+      return r.json();
+    })
+    .then(d => {
+      showResult(d);
+      btn.innerHTML = btnOrigHTML;
+      btn.disabled = false;
+    })
+    .catch(err => {
+      console.error('Prediction error:', err);
+      showError(err.message || 'Prediction failed. Please try again.');
+      btn.innerHTML = btnOrigHTML;
+      btn.disabled = false;
+    });
+}
+
+function showError(msg) {
+  const panel = document.getElementById('predict-result');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div class="card result-card" style="padding:32px;text-align:center">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" style="margin-bottom:12px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div style="color:#dc2626;font-weight:600;margin-bottom:8px">Prediction Error</div>
+      <div style="color:#6b7280;font-size:14px">${msg}</div>
+    </div>`;
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>

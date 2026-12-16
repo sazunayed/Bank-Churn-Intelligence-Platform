@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="16" fill="#1e40af"/>
+  <!-- Roof / pediment triangle -->
+  <polygon points="16,4 28,11 4,11" fill="#ffffff"/>
+  <!-- Columns -->
+  <rect x="7"  y="12" width="3" height="11" fill="#ffffff"/>
+  <rect x="12" y="12" width="3" height="11" fill="#ffffff"/>
+  <rect x="17" y="12" width="3" height="11" fill="#ffffff"/>
+  <rect x="22" y="12" width="3" height="11" fill="#ffffff"/>
+  <!-- Base platform -->
+  <rect x="4" y="23" width="24" height="3" rx="1" fill="#ffffff"/>
+  <!-- Ground step -->
+  <rect x="6" y="26" width="20" height="2" rx="1" fill="#93c5fd"/>
+</svg>

@@ -1,0 +1,79 @@
+<div class="page-header">
+  <h1 class="page-title">Customer Risk Explorer</h1>
+  <p class="page-desc">Browse and filter customers by churn risk level</p>
+</div>
+
+<!-- Filters -->
+<div class="card filter-card">
+  <div class="filter-row">
+    <div class="filter-group">
+      <label class="filter-label">Risk Level</label>
+      <div class="checkbox-group" id="risk-checkboxes">
+        <label class="check-pill active" data-val="Critical"><span class="risk-dot critical"></span>Critical</label>
+        <label class="check-pill active" data-val="High"><span class="risk-dot high"></span>High</label>
+        <label class="check-pill" data-val="Medium"><span class="risk-dot medium"></span>Medium</label>
+        <label class="check-pill" data-val="Low"><span class="risk-dot low"></span>Low</label>
+      </div>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label">Min Balance (BDT): <span id="bal-display">0</span></label>
+      <input type="range" id="balance-slider" min="0" max="500000" step="5000" value="0" class="range-input"/>
+    </div>
+    <button class="btn-primary" onclick="applyRiskFilters()">Apply Filters</button>
+  </div>
+</div>
+
+<!-- Stats row -->
+<div class="stats-row" id="risk-stats">
+  <div class="stat-pill"><span class="stat-num" id="rs-total">—</span><span class="stat-label">Customers</span></div>
+  <div class="stat-pill"><span class="stat-num" id="rs-prob">—</span><span class="stat-label">Avg Churn Prob</span></div>
+  <div class="stat-pill"><span class="stat-num" id="rs-balance">—</span><span class="stat-label">Total Balance at Risk</span></div>
+</div>
+
+<!-- Table -->
+<div class="card" style="margin-top:16px">
+  <div class="card-header">
+    <h3 class="card-title">Customer Risk Table</h3>
+    <span class="table-count" id="table-count">Loading…</span>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table" id="risk-table">
+      <thead>
+        <tr>
+          <th>Customer ID</th><th>Segment</th><th>Location</th><th>Age</th>
+          <th>Tenure</th><th>Balance (BDT)</th><th>Products</th>
+          <th>Complaints</th><th>Churn Prob</th><th>Risk</th>
+        </tr>
+      </thead>
+      <tbody id="risk-tbody"></tbody>
+    </table>
+  </div>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<!-- Scatter Chart -->
+<div class="card" style="margin-top:20px">
+  <div class="card-header">
+    <h3 class="card-title">Balance vs Churn Probability</h3>
+  </div>
+  <div class="chart-container" id="chart-scatter"></div>
+</div>
+
+<script>
+let riskPage = 1;
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('balance-slider').addEventListener('input', function(){
+    document.getElementById('bal-display').textContent = Number(this.value).toLocaleString();
+  });
+  document.querySelectorAll('.check-pill').forEach(el => {
+    el.addEventListener('click', () => el.classList.toggle('active'));
+  });
+  applyRiskFilters();
+});
+
+function applyRiskFilters() {
+  riskPage = 1;
+  loadRiskTable(1);
+  loadScatter();
+}
+</script>
